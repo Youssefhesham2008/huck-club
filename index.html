@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Study Helper</title>
+</head>
+
+<body>
+
+<h2>📚 Study Helper</h2>
+
+<input type="text" id="task" placeholder="اكتب المهمة">
+<input type="number" id="time" placeholder="الدقايق">
+
+<button onclick="addTask()">Add Task</button>
+
+<h3>المهام:</h3>
+<ul id="list"></ul>
+
+<h3 id="timer">⏱️ 0</h3>
+
+<script>
+
+let completed = 0;
+
+function addTask() {
+    let task = document.getElementById("task").value;
+    let time = document.getElementById("time").value;
+
+    if (task === "" || time === "") {
+        alert("اكتب المهمة والوقت");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = task + " (" + time + " دقيقة) ";
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Start";
+
+    btn.onclick = function() {
+        startTimer(time, li);
+    };
+
+    li.appendChild(btn);
+
+    document.getElementById("list").appendChild(li);
+}
+
+function startTimer(minutes, element) {
+    let seconds = minutes * 60;
+
+    let interval = setInterval(function() {
+        seconds--;
+
+        document.getElementById("timer").innerHTML =
+            "⏱️ " + seconds + " sec";
+
+        if (seconds <= 0) {
+            clearInterval(interval);
+            alert("خلصت المهمة 🎉");
+            element.style.textDecoration = "line-through";
+            completed++;
+        }
+
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
+
